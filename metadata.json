@@ -1,0 +1,8 @@
+{
+  "name": "FitConectGymr",
+  "description": "A global social network for fitness enthusiasts and professionals, featuring AI coaching and a vibrant sport community.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
