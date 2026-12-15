@@ -69,7 +69,7 @@ const Feed: React.FC = () => {
       {/* Create Post */}
       <div className="glass p-4 rounded-2xl border border-white/10">
         <div className="flex gap-4">
-          <img src="https://picsum.photos/id/64/200/200" className="w-10 h-10 rounded-full" />
+          <img src="https://picsum.photos/id/64/200/200" width={40} height={40} className="w-10 h-10 rounded-full" alt="Sua foto" />
           <textarea
             value={newPostContent}
             onChange={(e) => setNewPostContent(e.target.value)}
@@ -98,7 +98,7 @@ const Feed: React.FC = () => {
           <div key={post.id} className="glass rounded-2xl border border-white/10 overflow-hidden">
             <div className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <img src={post.author.avatar} className="w-10 h-10 rounded-full ring-2 ring-white/10" />
+                <img src={post.author.avatar} width={40} height={40} className="w-10 h-10 rounded-full ring-2 ring-white/10" alt={post.author.name} />
                 <div>
                   <div className="flex items-center gap-1">
                     <p className="font-bold text-sm">{post.author.name}</p>
@@ -115,7 +115,7 @@ const Feed: React.FC = () => {
             </div>
 
             {post.image && (
-              <img src={post.image} className="w-full h-auto object-cover max-h-[500px]" alt="Post image" />
+              <img src={post.image} width={800} height={600} className="w-full h-auto aspect-[4/3] object-cover max-h-[500px]" alt="Foto da publicação" />
             )}
 
             <div className="p-4 border-t border-white/5 flex items-center justify-between">

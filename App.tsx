@@ -1,9 +1,10 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { AppView, User, Post } from './types';
 import Sidebar from './components/Sidebar';
 import Feed from './components/Feed';
-import AICoach from './components/AICoach';
+// O Coach usa a biblioteca do Gemini (pesada): só é baixado quando a pessoa abre o Coach.
+const AICoach = lazy(() => import('./components/AICoach'));
 import Profile from './components/Profile';
 import Explore from './components/Explore';
 import Premium from './components/Premium';
@@ -29,7 +30,7 @@ const App: React.FC = () => {
       case 'feed':
         return <Feed />;
       case 'coach':
-        return <AICoach />;
+        return <Suspense fallback={<p className="p-8 text-gray-400">Carregando o coach…</p>}><AICoach /></Suspense>;
       case 'explore':
         return <Explore />;
       case 'profile':
